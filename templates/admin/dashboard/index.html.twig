@@ -1,0 +1,20 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+{% block importmap %}{{ importmap(['app', 'dashboard'], {nonce: csp_nonce('script')}) }}{% endblock %}
+{% block admin_body %}
+<h1 class="h3 mb-4">Tableau de bord</h1>
+<div class="row g-3">
+    {% for label, value in {'Rendez-vous aujourd’hui': today, 'Rendez-vous au total': total, 'En attente': pending, 'Médecins': doctors, 'Comptes': accounts} %}
+        <div class="col-md-4 col-lg-2">
+            <div class="card text-center"><div class="card-body">
+                <div class="display-6">{{ value }}</div>
+                <div class="text-muted">{{ label }}</div>
+            </div></div>
+        </div>
+    {% endfor %}
+</div>
+<div class="card mt-4"><div class="card-body" style="max-width:720px">
+    <canvas id="specialtyChart" data-stats="{{ bySpecialty|json_encode|e('html_attr') }}"></canvas>
+</div></div>
+{% endblock %}

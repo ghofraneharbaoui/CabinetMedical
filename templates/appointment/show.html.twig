@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+    <h1>Rendez-vous du {{ appointment.startAt|date('d/m/Y à H:i') }}</h1>
+
+    <ul class="list-group mb-3">
+        <li class="list-group-item"><strong>Médecin :</strong> Dr {{ appointment.doctor.firstName }} {{ appointment.doctor.lastName }}</li>
+        <li class="list-group-item"><strong>Motif :</strong> {{ appointment.reason }}</li>
+        <li class="list-group-item"><strong>Statut :</strong> {{ appointment.status }}</li>
+    </ul>
+
+    {% if appointment.status != 'CANCELLED' and is_granted('APPOINTMENT_CANCEL', appointment) %}
+        <form method="post" action="{{ path('app_appointment_cancel', {id: appointment.id}) }}"
+              onsubmit="return confirm('Annuler ce rendez-vous ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('cancel' ~ appointment.id) }}">
+            <button class="btn btn-danger">Annuler le rendez-vous</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 bg-dark min-vh-100 p-3">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link text-white" href="{{ path('app_admin_dashboard') }}">📊 Tableau de bord</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{{ path('app_admin_appointment') }}">📅 Rendez-vous</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{{ path('app_admin_doctor_index') }}">🩺 Médecins</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{{ path('app_specialty_index') }}">🏷️ Spécialités</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{{ path('app_admin_patient') }}">👥 Patients</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{{ path('app_admin_audit') }}">🔍 Journal d’audit</a></li>
+            </ul>
+        </nav>
+        <main class="col-md-10 p-4">{% block admin_body %}{% endblock %}</main>
+    </div>
+</div>
+{% endblock %}

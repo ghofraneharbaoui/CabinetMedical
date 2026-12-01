@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cabinet médical{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="p-5 mb-4 bg-primary-subtle rounded-3">
+        <h1 class="display-6">Prenez rendez-vous en ligne, en toute sécurité</h1>
+        <p class="lead">Choisissez votre médecin et réservez un créneau en quelques clics.</p>
+        <a class="btn btn-primary btn-lg" href="{{ path('app_doctor') }}">Voir les médecins</a>
+    </div>
+    <div class="row">
+        {% for s in specialties %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100"><div class="card-body">
+                    <h5 class="card-title">{{ s.name }}</h5>
+                    <p class="card-text text-muted">{{ s.description }}</p>
+                </div></div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

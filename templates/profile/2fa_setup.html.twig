@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sécurité du compte{% endblock %}
+
+{% block body %}
+<div class="container my-4" style="max-width:520px">
+    <h1 class="h3 mb-3">Authentification à deux facteurs</h1>
+    {% if enabled %}
+        <div class="alert alert-success">La 2FA est activée sur votre compte.</div>
+        <form method="post" action="{{ path('app_2fa_disable') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('2fa_disable') }}">
+            <button class="btn btn-outline-danger">Désactiver</button>
+        </form>
+    {% else %}
+        <ol>
+            <li>Scannez ce QR code avec Google Authenticator, Microsoft Authenticator ou Aegis.</li>
+            <li>Saisissez le code à 6 chiffres affiché pour confirmer.</li>
+        </ol>
+        <img src="{{ qr }}" alt="QR code 2FA" class="mb-2">
+        <p class="text-muted small">Saisie manuelle : <code>{{ secret }}</code></p>
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('2fa_enable') }}">
+            <input class="form-control mb-2" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required autocomplete="one-time-code">
+            <button class="btn btn-primary">Activer</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Médecins{% endblock %}
+
+{% block admin_body %}
+<div class="d-flex justify-content-between mb-3">
+    <h1 class="h3 m-0">Médecins</h1>
+    <a class="btn btn-primary" href="{{ path('app_admin_doctor_new') }}">+ Nouveau médecin</a>
+</div>
+<div class="table-responsive">
+<table class="table align-middle">
+    <thead><tr><th>Photo</th><th>Nom</th><th>Spécialité</th><th>Horaires</th><th></th></tr></thead>
+    <tbody>
+    {% for d in doctors %}
+        <tr>
+            <td>{% if d.photo %}<img src="{{ asset('uploads/doctors/' ~ d.photo) }}" alt="" width="48" height="48" class="rounded-circle object-fit-cover">{% else %}—{% endif %}</td>
+            <td>Dr {{ d.firstName }} {{ d.lastName }}</td>
+            <td>{{ d.specialty.name }}</td>
+            <td>{{ d.consultationStartTime|date('H:i') }} – {{ d.consultationEndTime|date('H:i') }} ({{ d.slotMinutes }} min)</td>
+            <td class="d-flex gap-1">
+                <a class="btn btn-sm btn-outline-primary" href="{{ path('app_admin_doctor_edit', {id: d.id}) }}">Modifier</a>
+                <form method="post" action="{{ path('app_admin_doctor_delete', {id: d.id}) }}" onsubmit="return confirm('Supprimer ce médecin ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ d.id) }}">
+                    <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

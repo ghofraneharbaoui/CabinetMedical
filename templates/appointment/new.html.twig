@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver{% endblock %}
+
+{% block body %}
+<div class="container my-4" style="max-width:640px">
+    <h1 class="h3">Réserver chez Dr {{ doctor.firstName }} {{ doctor.lastName }}</h1>
+    <p class="text-muted">Le {{ start|date('d/m/Y à H:i') }}</p>
+    {{ form_start(form) }}
+        {{ form_row(form.reason) }}
+        <button class="btn btn-primary">Confirmer</button>
+        <a class="btn btn-link" href="{{ path('app_doctor_slots', {id: doctor.id}) }}">Retour</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

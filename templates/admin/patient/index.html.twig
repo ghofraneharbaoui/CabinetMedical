@@ -1,0 +1,30 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Patients{% endblock %}
+
+{% block admin_body %}
+<h1 class="h3 mb-3">Comptes</h1>
+<div class="table-responsive">
+<table class="table align-middle">
+    <thead><tr><th>Nom</th><th>E-mail</th><th>Vérifié</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+        <tr>
+            <td>{{ u.firstName }} {{ u.lastName }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.verified ? '✅' : '❌' }}</td>
+            <td><span class="badge text-bg-{{ u.active ? 'success' : 'danger' }}">{{ u.active ? 'Actif' : 'Bloqué' }}</span></td>
+            <td>
+                {% if 'ROLE_ADMIN' not in u.roles %}
+                <form method="post" action="{{ path('app_admin_patient_toggle', {id: u.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('toggle' ~ u.id) }}">
+                    <button class="btn btn-sm btn-outline-{{ u.active ? 'danger' : 'success' }}">{{ u.active ? 'Bloquer' : 'Débloquer' }}</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

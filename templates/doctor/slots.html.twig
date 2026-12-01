@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créneaux de {{ doctor.lastName }}{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+    <h1>Dr {{ doctor.firstName }} {{ doctor.lastName }}</h1>
+    <p class="text-muted">{{ doctor.description }}</p>
+
+    <form method="get" class="mb-4">
+        <label for="date" class="form-label">Date</label>
+        <input type="date" id="date" name="date" class="form-control w-auto d-inline-block"
+               value="{{ date|date('Y-m-d') }}" min="{{ 'now'|date('Y-m-d') }}">
+        <button class="btn btn-secondary">Afficher</button>
+    </form>
+
+    <h5>Créneaux libres le {{ date|date('d/m/Y') }}</h5>
+    {% for slot in slots %}
+        {% if is_granted('ROLE_USER') %}
+            <a class="badge text-bg-success fs-6 me-1 mb-1 text-decoration-none"
+               href="{{ path('app_appointment_new', {id: doctor.id, slot: slot|date('Y-m-d\\TH:i')}) }}">{{ slot|date('H:i') }}</a>
+        {% else %}
+            <a class="badge text-bg-secondary fs-6 me-1 mb-1 text-decoration-none" href="{{ path('app_login') }}">{{ slot|date('H:i') }}</a>
+        {% endif %}
+    {% else %}
+        <p>Aucun créneau libre ce jour-là.</p>
+    {% endfor %}
+    {% if not is_granted('ROLE_USER') %}
+        <p class="mt-3 text-muted">Connectez-vous pour réserver.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block admin_body %}
+<h1 class="h3 mb-3">{{ title }}</h1>
+<div style="max-width:640px">
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary mt-2">Enregistrer</button>
+        <a class="btn btn-link mt-2" href="{{ path('app_admin_doctor_index') }}">Annuler</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

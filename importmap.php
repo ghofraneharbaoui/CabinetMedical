@@ -16,6 +16,10 @@ return [
         'path' => './assets/app.js',
         'entrypoint' => true,
     ],
+    'dashboard' => [
+    'path' => './assets/dashboard.js',
+    'entrypoint' => true,
+    ],
     '@hotwired/stimulus' => [
         'version' => '3.2.2',
     ],
@@ -24,5 +28,11 @@ return [
     ],
     '@hotwired/turbo' => [
         'version' => '8.0.23',
+    ],
+    'chart.js/auto' => [
+        'version' => '4.6.2',
+    ],
+    '@kurkle/color' => [
+        'version' => '0.6.6',
     ],
 ];
